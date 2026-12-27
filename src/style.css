@@ -1,0 +1,18 @@
+window { background: #10131b; }
+label, button { color: #eef1fa; font: 14px "Ubuntu", sans-serif; }
+#title {font-size: 29px; font-weight: 800; letter-spacing: -1px;}
+#badge {color: #90eade; font-size: 11px; font-weight: bold; letter-spacing: 1px;}
+#status {color: #96e6d7; font-size: 14px;}
+#card {padding: 16px; background: #1b202d; border-radius: 14px;}
+#caption, #foot {color: #abb5c9; font-size: 13px;}
+#heading {font-weight: bold; color: #ffcc76; margin-bottom: 4px;}
+#detail {color: #dce2f2;}
+button {background: #2b3345; border: 1px solid #394359; border-radius: 9px; padding: 10px 15px; box-shadow:none; text-shadow:none;}
+button:hover {background: #394861;}
+button:disabled,button:disabled label {color: #97a2b7; background: #252b39;}
+#start:not(:disabled) {background: #ffca70; border-color: #ffca70;}
+#start:not(:disabled) label {color:#1b1921; font-weight: bold;}
+#start:hover {background:#ffda96;}
+#stop {background:#833748;}
+menu, menuitem {background:#252b39; color:#eef1fa;}
+menuitem:hover {background:#394861;}

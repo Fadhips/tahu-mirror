@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Tahu Mirror
+Comment=Mirroring Android melalui USB untuk Tahu Studio
+Exec=tahu-mirror
+Icon=tahu-mirror
+Terminal=false
+Categories=AudioVideo;Video;
+StartupNotify=false

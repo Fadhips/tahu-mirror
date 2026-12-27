@@ -1,0 +1,12 @@
+[package]
+name = "tahu-mirror"
+version = "0.2.0"
+edition = "2021"
+license = "GPL-2.0-only"
+
+[dependencies]
+sdl2 = "0.38"
+
+[profile.release]
+strip = true
+opt-level = 2

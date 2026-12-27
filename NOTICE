@@ -1,0 +1,13 @@
+Tahu Mirror 0.2.0, GPL-2.0-only (LICENSE).
+src/gtk.rs uses GTK declarations adapted from Tahu Studio, GPL-2.0-only
+https://github.com/Fadhips/tahu-studio/tree/d6210842011c0f2f498a4a3ec550ad334ee3f157
+
+The separate Android component scrcpy-server-v5.2 is distributed unmodified.
+Copyright Genymobile and contributors, Apache License 2.0 (LICENSE-scrcpy).
+https://github.com/Genymobile/scrcpy/releases/tag/v5.2
+https://github.com/Genymobile/scrcpy/tree/v5.2/server
+
+src/av.rs contains Rust ABI declarations generated with bindgen 0.66.1 from
+the FFmpeg 6.1.1 Ubuntu Noble libavcodec and libavutil development headers.
+FFmpeg is dynamically linked from system packages. See https://ffmpeg.org/
+and the installed FFmpeg packages for copyright and licensing details.

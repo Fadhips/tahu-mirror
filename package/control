@@ -1,0 +1,10 @@
+Package: tahu-mirror
+Version: 0.2.0
+Architecture: amd64
+Maintainer: Tahu Mirror local build <local@localhost>
+Section: video
+Priority: optional
+Depends: libc6 (>= 2.38), libgcc-s1, libgtk-3-0t64, libglib2.0-0t64, libsdl2-2.0-0, libavcodec60, libavutil58, ffmpeg (>= 7:6.0), pulseaudio-utils, adb
+Recommends: intel-media-va-driver | intel-media-va-driver-non-free
+Description: Tahu Mirror for Tahu Studio on X11
+ Mirror Android over USB into a clean game window with a separate audio monitor.
