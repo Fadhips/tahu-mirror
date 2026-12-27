@@ -23,3 +23,7 @@ deb: all
 	install -Dm644 package/tahu-mirror.svg $(root)/usr/share/icons/hicolor/scalable/apps/tahu-mirror.svg
 	install -Dm644 -t $(root)/usr/share/doc/tahu-mirror LICENSE vendor/LICENSE-scrcpy README.md NOTICE
 	dpkg-deb --root-owner-group --build $(root) $(deb)
+
+.PHONY: windows
+windows:
+	bash package/windows.sh

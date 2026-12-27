@@ -1,25 +1,51 @@
+#[cfg(not(windows))]
 use crate::{decoder::Decoder, transport};
+#[cfg(not(windows))]
 use sdl2::{event::Event, keyboard::Keycode};
 use std::{
     env,
     io::{Error, Read},
     net::TcpStream,
     path::PathBuf,
-    process::{Child, Command, Stdio},
-    sync::{
-        atomic::{AtomicBool, Ordering::Relaxed},
-        mpsc::Sender,
-        Arc,
-    },
+    process::{Child, Command},
+    sync::atomic::{AtomicBool, Ordering::Relaxed},
     thread,
     time::{Duration, Instant},
 };
+#[cfg(not(windows))]
+use std::{
+    process::Stdio,
+    sync::{mpsc::Sender, Arc},
+};
 type Result<T> = std::result::Result<T, String>;
 const SERVER: &str = "scrcpy-server-v5.2";
-#[cfg(not(test))]
+#[cfg(all(not(test), not(windows)))]
 const SINK: &str = "tahu_mirror";
-#[cfg(test)]
+#[cfg(all(test, not(windows)))]
 const SINK: &str = "tahu_mirror_test";
+#[cfg(windows)]
+fn adb() -> Command {
+    use std::os::windows::process::CommandExt;
+    let dir = env::current_exe()
+        .unwrap_or_default()
+        .parent()
+        .unwrap_or(std::path::Path::new("."))
+        .to_owned();
+    let sdk = PathBuf::from(env::var_os("LOCALAPPDATA").unwrap_or_default())
+        .join("Android/Sdk/platform-tools/adb.exe");
+    let bin = env::var_os("ADB")
+        .map(PathBuf::from)
+        .or_else(|| {
+            [dir.join("platform-tools/adb.exe"), dir.join("adb.exe"), sdk]
+                .into_iter()
+                .find(|p| p.is_file())
+        })
+        .unwrap_or_else(|| PathBuf::from("adb.exe"));
+    let mut cmd = Command::new(bin);
+    cmd.creation_flags(0x08000000);
+    cmd
+}
+#[cfg(not(windows))]
 fn adb() -> Command {
     let sdk = PathBuf::from(env::var_os("HOME").unwrap_or_default())
         .join("Android/Sdk/platform-tools/adb");
@@ -90,10 +116,11 @@ fn sleep(ms: u64) {
 }
 
 #[derive(Default)]
-struct Resources {
+pub(crate) struct Resources {
     children: Vec<Child>,
     sockets: Vec<TcpStream>,
     forward: Option<(String, String)>,
+    #[cfg(not(windows))]
     module: Option<String>,
 }
 impl Drop for Resources {
@@ -107,6 +134,7 @@ impl Drop for Resources {
         for c in &mut self.children {
             let _ = c.wait();
         }
+        #[cfg(not(windows))]
         if let Some(id) = &self.module {
             let _ = output(Command::new("pactl").args(["unload-module", id]));
         }
@@ -123,18 +151,26 @@ impl Resources {
         );
         Ok(self.children.last_mut().unwrap())
     }
-    fn source(
+    pub(crate) fn source(
         &mut self,
         serial: &str,
         fps: u32,
         stop: &AtomicBool,
     ) -> Result<(TcpStream, TcpStream)> {
+        #[cfg(windows)]
+        let path = env::current_exe().map_err(io)?.with_file_name(SERVER);
+        #[cfg(not(windows))]
         let path = env::current_exe()
             .map_err(io)?
             .parent()
             .unwrap()
             .join("../share/tahu-mirror")
             .join(SERVER);
+        #[cfg(windows)]
+        if !path.is_file() {
+            return Err("Ekstrak semua berkas ZIP, termasuk scrcpy-server-v5.2.".into());
+        }
+        #[cfg(not(windows))]
         let path = if path.is_file() {
             path
         } else {
@@ -209,6 +245,7 @@ impl Resources {
             sleep(100)
         }
     }
+    #[cfg(not(windows))]
     fn demo(&mut self, fps: u32) -> Result<(std::process::ChildStdout, Stdio)> {
         let video = self
             .spawn(
@@ -260,6 +297,7 @@ impl Resources {
             .unwrap();
         Ok((video, audio.into()))
     }
+    #[cfg(not(windows))]
     fn audio(&mut self, input: Stdio) -> Result<usize> {
         if output(Command::new("pactl").args(["list", "short", "sinks"]))?
             .lines()
@@ -300,16 +338,19 @@ impl Resources {
         Ok(self.children.len() - 1)
     }
 }
+#[cfg(not(windows))]
 fn ffmpeg() -> Command {
     let mut c = Command::new("ffmpeg");
     c.args(["-hide_banner", "-loglevel", "error", "-nostdin"]);
     c
 }
+#[cfg(not(windows))]
 pub struct Config {
     pub serial: Option<String>,
     pub fps: u32,
     pub vaapi: bool,
 }
+#[cfg(not(windows))]
 pub fn run(cfg: Config, stop: Arc<AtomicBool>, tx: Sender<String>) -> Result<()> {
     let mut res = Resources::default();
     let demo = cfg.serial.is_none();
@@ -403,6 +444,7 @@ fn usb() {
     assert!(!d[1].ready);
 }
 
+#[cfg(not(windows))]
 #[test]
 #[ignore = "requires X11, PipeWire and FFmpeg, run make test-usb"]
 fn simulated_usb() {

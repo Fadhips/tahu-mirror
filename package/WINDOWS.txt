@@ -1,0 +1,20 @@
+TAHU MIRROR 0.2.0  |  WINDOWS 10 / 11 x64  |  BETA
+
+1. Ekstrak seluruh ZIP ke satu folder. Buka tahu-mirror.exe.
+   Klik Uji tanpa HP untuk melihat pola video. Tekan Esc untuk kembali.
+2. Untuk HP, unduh SDK Platform Tools for Windows dari Google.
+   https://developer.android.com/tools/releases/platform-tools
+   Ekstrak folder platform-tools di samping tahu-mirror.exe.
+   Pastikan platform-tools\adb.exe beserta DLL-nya tetap dalam satu folder.
+   Jika ADB sudah ada di PATH atau Android Studio, lewati langkah ini.
+3. Aktifkan USB debugging dan izinkan PC pada layar HP. Gunakan kabel data.
+   Pasang driver USB dari produsen HP bila perangkat belum terdeteksi.
+4. Klik nama HP untuk berganti perangkat. Pilih 30 atau 60 FPS.
+   Klik output audio untuk memilih speaker, headset atau kabel audio virtual.
+5. Klik Mulai mirroring. Di aplikasi siaran pilih jendela Tahu Mirror - Game.
+   Pilih audio aplikasi tahu-mirror.exe secara terpisah dari mikrofon.
+   Nonaktifkan rekaman seluruh audio desktop untuk menghindari suara ganda.
+6. Hentikan siaran sebelum menekan Berhenti. Gunakan Android 11+ untuk audio.
+
+Versi beta ini belum ditandatangani. Pengujian memakai Wine dan simulasi ADB.
+Kode sumber dan panduan ada di https://github.com/Fadhips/tahu-mirror

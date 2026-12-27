@@ -10,3 +10,7 @@ sdl2 = "0.38"
 [profile.release]
 strip = true
 opt-level = 2
+
+[target.'cfg(windows)'.dependencies]
+openh264 = "0.9.10"
+ab_glyph = "0.2"

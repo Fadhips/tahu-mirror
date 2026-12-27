@@ -11,3 +11,9 @@ src/av.rs contains Rust ABI declarations generated with bindgen 0.66.1 from
 the FFmpeg 6.1.1 Ubuntu Noble libavcodec and libavutil development headers.
 FFmpeg is dynamically linked from system packages. See https://ffmpeg.org/
 and the installed FFmpeg packages for copyright and licensing details.
+
+Windows beta uses SDL 2.32.10 (zlib, LICENSE-SDL2.txt in the ZIP) and
+Cisco OpenH264 via openh264-sys2 0.9.10 (BSD, LICENSE-OpenH264).
+https://github.com/libsdl-org/SDL/releases/tag/release-2.32.10
+https://github.com/cisco/openh264/tree/1bca62311e447fd9c39fc93de2c4b96cd5ce971c
+Rust dependency versions and checksums are recorded in Cargo.lock.
